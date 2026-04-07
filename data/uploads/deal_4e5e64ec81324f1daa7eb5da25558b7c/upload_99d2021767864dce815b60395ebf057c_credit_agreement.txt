@@ -1,0 +1,1 @@
+Revenue=200 EBITDA=62.5 Total_Debt=200 Interest_Expense=10 Scheduled_Principal=10 Liquidity=30 Maximum Leverage 4.50 Minimum DSCR 1.20

@@ -1,0 +1,135 @@
+environment:
+  environment: local
+  application_name: creditflow-intelligence-platform
+  log_level: INFO
+  timezone: America/New_York
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  prefix: /api/v1
+  version: v1
+  docs_enabled: true
+  rate_limit_enabled: true
+  rate_limit_max_requests: 240
+  rate_limit_window_seconds: 60
+
+gcp:
+  project_id: creditflow-local
+  region: us-central1
+  service_account_email: null
+  kms_key_name: null
+
+model_routing:
+  primary_reasoning_model: gpt-5.4
+  secondary_synthesis_model: gpt-5.4-mini
+  embedding_model: text-embedding-3-large
+
+agents:
+  required:
+    - orchestrator
+    - financial_analyst
+    - covenant_compliance
+    - industry_risk
+    - critic_qa
+  interface:
+    typed_class_required: true
+    plan_step_required: true
+    validate_input_required: true
+    validate_output_required: true
+    idempotent_execution_required: true
+    isolated_testability_required: true
+  max_retry_attempts: 3
+
+retrieval:
+  strategy: hybrid
+  backend_kind: local
+  dense_index_enabled: true
+  keyword_index_enabled: true
+  section_aware_indexing: true
+  citation_required: true
+  provider_name: null
+  provider_index_id: null
+  provider_namespace: null
+  default_top_k: 10
+
+evaluation:
+  required_metrics:
+    - financial_extraction_accuracy
+    - covenant_precision_recall
+    - memo_quality_llm_judge
+    - analyst_agreement_rate
+    - retrieval_mrr
+    - retrieval_ndcg
+  release_gate_required: true
+
+observability:
+  tracing_enabled: true
+  structured_logging_enabled: true
+  metrics_enabled: true
+  otel_endpoint: null
+  otel_service_name: creditflow-backend
+  sentry_dsn: null
+
+auth:
+  enabled: true
+  mode: hybrid
+  header_name: Authorization
+  scheme: Bearer
+  tenant_header_name: X-CreditFlow-Tenant-ID
+  session_ttl_seconds: 3600
+  session_secret: local-dev-session-secret-change-me
+  allow_static_token_fallback: true
+  static_tokens:
+    - token: pilot-analyst-token
+      actor_id: analyst_001
+      display_name: Pilot Analyst
+      tenant_id: tenant_default
+      roles:
+        - analyst
+    - token: pilot-admin-token
+      actor_id: admin_001
+      display_name: Pilot Admin
+      tenant_id: tenant_default
+      roles:
+        - admin
+        - analyst
+    - token: pilot-viewer-token
+      actor_id: viewer_001
+      display_name: Pilot Viewer
+      tenant_id: tenant_default
+      roles:
+        - viewer
+    - token: tenant-alpha-analyst-token
+      actor_id: analyst_alpha_001
+      display_name: Tenant Alpha Analyst
+      tenant_id: tenant_alpha
+      roles:
+        - analyst
+    - token: tenant-beta-analyst-token
+      actor_id: analyst_beta_001
+      display_name: Tenant Beta Analyst
+      tenant_id: tenant_beta
+      roles:
+        - analyst
+
+storage:
+  development_backend: in_memory
+  local_data_directory: data/local
+  sqlite_database_path: data/local/creditflow.db
+  database_url: sqlite:///data/local/creditflow_relational.db
+  uploads_directory: data/uploads
+  upload_backend_kind: local_disk
+  object_storage_provider_name: local
+  object_storage_prefix: creditflow
+  bigquery_dataset: creditflow_dev
+  document_bucket: gs://creditflow-local-documents
+  artifact_bucket: gs://creditflow-local-artifacts
+  vector_index_id: creditflow-local-index
+
+workflow:
+  ingest_topic: creditflow-ingest
+  analysis_topic: creditflow-analysis
+  hitl_topic: creditflow-hitl
+  dead_letter_topic: creditflow-dead-letter
+  idempotency_namespace: creditflow

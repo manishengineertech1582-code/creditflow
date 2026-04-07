@@ -1,0 +1,45 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pkl
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node (if frontend present)
+node_modules/
+dist/
+build/
+
+# Database / local files
+*.sqlite3
+*.db
+
+# Test / coverage
+coverage/
+*.coverage
+htmlcov/
+
+# Misc
+*.tmp
+.cache/

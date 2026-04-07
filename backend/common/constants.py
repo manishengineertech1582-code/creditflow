@@ -1,0 +1,48 @@
+"""Constants used by the CreditFlow foundation layer."""
+
+from __future__ import annotations
+
+SCHEMA_VERSION_V1 = "1.0.0"
+APPLICATION_VERSION = "0.8.0"
+
+DEFAULT_APPLICATION_NAME = "creditflow-intelligence-platform"
+DEFAULT_CONFIG_PATH = "config.yaml"
+DEFAULT_CURRENCY = "USD"
+DEFAULT_CONFIDENCE_SCORE = 0.5
+DEFAULT_API_PREFIX = "/api/v1"
+DEFAULT_API_HOST = "127.0.0.1"
+DEFAULT_API_PORT = 8000
+DEFAULT_GCP_REGION = "us-central1"
+DEFAULT_STORAGE_BACKEND = "in_memory"
+DEFAULT_LOCAL_STORAGE_DIRECTORY = "data/local"
+DEFAULT_SQLITE_DATABASE_PATH = "data/local/creditflow.db"
+DEFAULT_DATABASE_URL = "sqlite:///data/local/creditflow_relational.db"
+DEFAULT_UPLOADS_DIRECTORY = "data/uploads"
+DEFAULT_LOG_LEVEL = "INFO"
+DEFAULT_MAX_RETRY_ATTEMPTS = 3
+DEFAULT_RETRIEVAL_TOP_K = 10
+DEFAULT_TIMEZONE = "America/New_York"
+DEFAULT_TENANT_ID = "tenant_default"
+UTC_TIMEZONE_NAME = "UTC"
+REQUEST_ID_HEADER_NAME = "X-Request-ID"
+TRACE_ID_HEADER_NAME = "X-Trace-ID"
+TENANT_ID_HEADER_NAME = "X-CreditFlow-Tenant-ID"
+SESSION_ID_HEADER_NAME = "X-Session-ID"
+DEFAULT_AUTH_HEADER_NAME = "Authorization"
+DEFAULT_AUTH_SCHEME = "Bearer"
+DEFAULT_AUTH_SESSION_TTL_SECONDS = 3600
+DEFAULT_UPLOAD_STORAGE_BACKEND = "local_disk"
+DEFAULT_OBJECT_STORAGE_PROVIDER = "local"
+DEFAULT_OBJECT_STORAGE_PREFIX = "creditflow"
+DEFAULT_RATE_LIMIT_REQUESTS = 120
+DEFAULT_RATE_LIMIT_WINDOW_SECONDS = 60
+DEFAULT_SMOKE_EVAL_DATASET_PATH = "evals/datasets/sample_underwriting_cases.json"
+
+SUPPORTED_DOCUMENT_EXTENSIONS = (
+    ".pdf",
+    ".xlsx",
+    ".xls",
+    ".csv",
+    ".docx",
+    ".txt",
+)

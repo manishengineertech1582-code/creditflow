@@ -1,0 +1,52 @@
+#!/bin/sh
+# CreditFlow versioned post-commit hook
+# Enable once with:
+#   git config core.hooksPath .githooks
+# If this project is nested inside a larger git repository, set the hook path
+# from the git root to this directory instead.
+
+if command -v pwsh.exe >/dev/null 2>&1; then
+  PS_BIN="pwsh.exe"
+elif command -v powershell.exe >/dev/null 2>&1; then
+  PS_BIN="powershell.exe"
+else
+  echo "CreditFlow post-commit: PowerShell not found; skipping project-memory log." >&2
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -z "$REPO_ROOT" ]; then
+  echo "CreditFlow post-commit: unable to resolve repo root." >&2
+  exit 0
+fi
+
+HOOK_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+PROJECT_ROOT="$(CDPATH= cd -- "$HOOK_DIR/.." && pwd)"
+
+"$PS_BIN" -NoProfile -ExecutionPolicy Bypass -Command "
+\$ErrorActionPreference = 'Stop'
+\$repoRoot = '$REPO_ROOT'
+\$projectRoot = '$PROJECT_ROOT'
+\$changedFiles = @(git -C \$repoRoot diff-tree --no-commit-id --name-only -r HEAD)
+\$changedInProject = @(
+  \$changedFiles | Where-Object {
+    \$absolutePath = [System.IO.Path]::GetFullPath((Join-Path \$repoRoot \$_))
+    \$absolutePath.StartsWith(
+      [System.IO.Path]::GetFullPath(\$projectRoot),
+      [System.StringComparison]::OrdinalIgnoreCase
+    )
+  }
+)
+if (\$changedInProject.Count -eq 0) { exit 0 }
+\$logPath = Join-Path \$repoRoot 'project-memory.md'
+\$timestamp = Get-Date -Format 'o'
+\$branch = (git -C \$repoRoot branch --show-current).Trim()
+\$hash = (git -C \$repoRoot rev-parse --short HEAD).Trim()
+\$subject = (git -C \$repoRoot log -1 --pretty=format:'%s').Trim()
+\$entry = '- ' + \$timestamp + ' [' + \$branch + '] ' + \$hash + ' ' + \$subject
+Add-Content -Path \$logPath -Value \$entry
+" >/dev/null 2>&1 || {
+  echo "CreditFlow post-commit: failed to update project-memory.md." >&2
+}
+
+exit 0

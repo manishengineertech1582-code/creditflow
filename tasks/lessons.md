@@ -1,0 +1,12 @@
+# Lessons Log
+
+- 2026-04-06: Started audit-mode execution. Initial lesson: diagnose the runtime path before changing extraction, retrieval, or memo code so fallback behavior is proven rather than assumed.
+- 2026-04-06: Silent defaults in underwriting metadata (`LTM`, `US`, `USD`, `Unknown`) looked harmless but violated audit mode. Making them explicit hard-fails was lower risk than shipping synthetic operational context into memo generation.
+- 2026-04-06: Retrieval needed to be visible, not merely invoked. Carrying query, hit count, source docs, page coverage, and top hits into the memo UI closed the proof gap.
+- 2026-04-06: Synthetic benchmark numbers in industry risk were more dangerous than empty benchmark output. Removing fabricated peer comparisons and keeping only retrieval-backed qualitative positioning preserved trust.
+- 2026-04-06: Flattening structured agent outputs into plain memo prose destroyed value-level provenance. Material financial and covenant values need their own memo contract so the UI can focus exact citations instead of guessing from section text.
+- 2026-04-06: The HCA submission failure was not a storage bug. The real crash was `AgentExecutionError` in covenant analysis because the packet only contained `audited_financials`. The safe fix was explicit capability-aware agent selection plus visible workflow warnings and a memo section that states covenant analysis was skipped, rather than inventing covenant output or crashing the graph.
+- 2026-04-06: Frontend API clients should never assume every backend error body is valid JSON. Preserving plain-text error bodies avoids downgrading explicit backend failures into generic UI submission errors.
+- 2026-04-06: Skipped analyses need to travel as structured contract data, not be reconstructed from recommendation prose. The memo banner and intake warning became stable only after the backend emitted explicit `skipped_analyses` metadata and the UI reused the same required-document list for both memo review and pre-submit warnings.
+- 2026-04-06: A loading banner is not enough to protect workflow integrity. If underwriting is active, every control that can mutate borrower, deal, or staged-file state must lock immediately, and duplicate submit calls should collapse onto the same in-flight promise instead of racing the backend.
+- 2026-04-06: Memory works best when static policy, dynamic state, live git context, and commit history are kept in separate files. Putting all four concerns into one giant `CLAUDE.md` makes the file noisy, stale, and harder to trust.

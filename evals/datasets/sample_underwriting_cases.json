@@ -1,0 +1,210 @@
+[
+  {
+    "case_id": "sample_acme_case_001",
+    "memo": {
+      "memo_id": "memo_eval_001",
+      "deal_summary": {
+        "section_id": "deal_summary",
+        "title": "Deal Summary",
+        "summary": "Local deterministic underwriting executed for Acme Senior Secured Term Loan.",
+        "bullet_points": [
+          "Borrower identifier: borrower_eval_001",
+          "Workflow identifier: workflow_eval_001"
+        ],
+        "citations": [
+          {
+            "citation_id": "cite::doc_eval_credit_001::financial_snapshot::p4",
+            "document_id": "doc_eval_credit_001",
+            "section_id": "financial_snapshot",
+            "page_number": 4,
+            "excerpt": "Revenue 200.0 EBITDA 62.5 Total Debt 200.0"
+          }
+        ],
+        "confidence_score": 0.85
+      },
+      "borrower_overview": {
+        "section_id": "borrower_overview",
+        "title": "Borrower Overview",
+        "summary": "Borrower context is sourced from deal intake metadata and normalized ingested documents.",
+        "bullet_points": [
+          "Deal name: Acme Senior Secured Term Loan",
+          "Sector context: Commercial Services"
+        ],
+        "citations": [
+          {
+            "citation_id": "cite::doc_eval_credit_001::financial_snapshot::p4",
+            "document_id": "doc_eval_credit_001",
+            "section_id": "financial_snapshot",
+            "page_number": 4,
+            "excerpt": "Revenue 200.0 EBITDA 62.5 Total Debt 200.0"
+          }
+        ],
+        "confidence_score": 0.82
+      },
+      "financial_analysis_section": {
+        "section_id": "financial_analysis_section",
+        "title": "Financial Analysis",
+        "summary": "Revenue 200.00 USDm, EBITDA 62.50 USDm, leverage 3.20x, DSCR 3.13x.",
+        "bullet_points": [
+          "Revenue: 200.00 USDm",
+          "EBITDA: 62.50 USDm",
+          "Total debt: 200.00 USDm",
+          "Liquidity: 30.00 USDm"
+        ],
+        "citations": [
+          {
+            "citation_id": "cite::doc_eval_credit_001::financial_snapshot::p4",
+            "document_id": "doc_eval_credit_001",
+            "section_id": "financial_snapshot",
+            "page_number": 4,
+            "excerpt": "Revenue 200.0 EBITDA 62.5 Total Debt 200.0"
+          }
+        ],
+        "confidence_score": 0.88
+      },
+      "covenant_section": {
+        "section_id": "covenant_section",
+        "title": "Covenant Compliance",
+        "summary": "Covenant testing executed against ingested agreement evidence and deterministic financial metrics.",
+        "bullet_points": [
+          "maximum_leverage: COMPLIANT with headroom 28.89%",
+          "minimum_dscr: COMPLIANT with headroom 160.83%"
+        ],
+        "citations": [
+          {
+            "citation_id": "cite::doc_eval_credit_001::covenant_grid::p5",
+            "document_id": "doc_eval_credit_001",
+            "section_id": "covenant_grid",
+            "page_number": 5,
+            "excerpt": "Maximum leverage 4.50 Minimum DSCR 1.20"
+          }
+        ],
+        "confidence_score": 0.86
+      },
+      "industry_risk_section": {
+        "section_id": "industry_risk_section",
+        "title": "Industry Risk",
+        "summary": "Sector Commercial Services analyzed with severity score 0.45.",
+        "bullet_points": [
+          "Relative to peers, leverage remains within expected Commercial Services ranges.",
+          "Commercial Services demand remains resilient while margin pressure persists."
+        ],
+        "citations": [
+          {
+            "citation_id": "cite::doc_eval_market_001::market_outlook::p8",
+            "document_id": "doc_eval_market_001",
+            "section_id": "market_outlook",
+            "page_number": 8,
+            "excerpt": "Commercial Services demand remains resilient while margin pressure persists."
+          }
+        ],
+        "confidence_score": 0.8
+      },
+      "key_risks_section": {
+        "section_id": "key_risks_section",
+        "title": "Key Risks",
+        "summary": "Key risks reflect critic findings and industry signal severity.",
+        "bullet_points": [
+          "Recommendation is still a development placeholder and requires analyst review."
+        ],
+        "citations": [
+          {
+            "citation_id": "cite::doc_eval_market_001::market_outlook::p8",
+            "document_id": "doc_eval_market_001",
+            "section_id": "market_outlook",
+            "page_number": 8,
+            "excerpt": "Commercial Services demand remains resilient while margin pressure persists."
+          }
+        ],
+        "confidence_score": 0.76
+      },
+      "mitigants_section": {
+        "section_id": "mitigants_section",
+        "title": "Mitigants",
+        "summary": "Mitigants emphasize liquidity, covenant headroom, and document-backed traceability.",
+        "bullet_points": [
+          "Liquidity remains at 30.00 USDm.",
+          "maximum_leverage status is COMPLIANT.",
+          "All outputs retain typed lineage through ingestion, retrieval, agent, and storage boundaries."
+        ],
+        "citations": [
+          {
+            "citation_id": "cite::doc_eval_credit_001::financial_snapshot::p4",
+            "document_id": "doc_eval_credit_001",
+            "section_id": "financial_snapshot",
+            "page_number": 4,
+            "excerpt": "Revenue 200.0 EBITDA 62.5 Total Debt 200.0"
+          }
+        ],
+        "confidence_score": 0.81
+      },
+      "recommendation": "Development placeholder only. Route to analyst review with critic findings and document-backed evidence before any credit decision.",
+      "risk_rating_recommendation": "NR-DEV",
+      "citations": [
+        {
+          "citation_id": "cite::doc_eval_credit_001::financial_snapshot::p4",
+          "document_id": "doc_eval_credit_001",
+          "section_id": "financial_snapshot",
+          "page_number": 4,
+          "excerpt": "Revenue 200.0 EBITDA 62.5 Total Debt 200.0"
+        },
+        {
+          "citation_id": "cite::doc_eval_market_001::market_outlook::p8",
+          "document_id": "doc_eval_market_001",
+          "section_id": "market_outlook",
+          "page_number": 8,
+          "excerpt": "Commercial Services demand remains resilient while margin pressure persists."
+        }
+      ],
+      "section_confidence_scores": {
+        "deal_summary": 0.85,
+        "borrower_overview": 0.82,
+        "financial_analysis_section": 0.88,
+        "covenant_section": 0.86,
+        "industry_risk_section": 0.8,
+        "key_risks_section": 0.76,
+        "mitigants_section": 0.81
+      }
+    },
+    "critic_assessment": {
+      "issues_detected": [
+        {
+          "issue_id": "critic_issue_eval_001",
+          "category": "placeholder_output",
+          "severity": "MODERATE",
+          "description": "Recommendation is explicitly marked as a development placeholder and still requires analyst review.",
+          "affected_fields": [
+            "recommendation",
+            "key_risks_section"
+          ],
+          "citations": [
+            "cite::doc_eval_market_001::market_outlook::p8"
+          ]
+        }
+      ],
+      "inconsistencies": [],
+      "hallucination_flags": [],
+      "policy_violations": [],
+      "overall_confidence_adjustment": -0.1
+    },
+    "expected": {
+      "required_sections": [
+        "deal_summary",
+        "borrower_overview",
+        "financial_analysis_section",
+        "covenant_section",
+        "industry_risk_section",
+        "key_risks_section",
+        "mitigants_section",
+        "recommendation",
+        "risk_rating_recommendation"
+      ],
+      "citation_required_sections": [
+        "financial_analysis_section",
+        "covenant_section",
+        "industry_risk_section"
+      ],
+      "minimum_critic_issue_count": 1
+    }
+  }
+]

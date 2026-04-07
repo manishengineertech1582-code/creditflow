@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd C:/Users/manis/Downloads/Production-Project/creditflow-intelligence-platform && .venv/Scripts/python.exe -m pytest tests/ -q --tb=short 2>&1 | tail -3"
+          },
+          {
+            "type": "command",
+            "command": "cd C:/Users/manis/Downloads/Production-Project/creditflow-intelligence-platform/ui && npx tsc --noEmit 2>&1 | tail -5"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+ACME DISTRIBUTION HOLDINGS
+CREDIT AGREEMENT SUMMARY
+
+Facility: Senior Secured Term Loan B
+Sponsor: North Ridge Capital
+
+Covenants:
+
+1. Maximum Leverage Ratio:
+   Must not exceed 3.5x
+
+2. Minimum Interest Coverage:
+   Must be at least 1.75x
+
+3. Liquidity Requirement:
+   Minimum liquidity of $20M
+
+Current Status (Q1 2026):
+- Leverage: 3.2x (Compliant, tight headroom)
+- Coverage: 1.9x (Compliant)
+- Liquidity: $37M (Compliant)
+
+Covenant Risk:
+Leverage ratio approaching threshold; continued EBITDA pressure could lead to breach risk.

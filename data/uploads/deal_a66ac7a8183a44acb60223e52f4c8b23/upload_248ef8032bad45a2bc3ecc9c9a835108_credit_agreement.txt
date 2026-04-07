@@ -1,0 +1,1 @@
+Revenue 200.0 EBITDA 62.5 Total Debt 200.0 Interest Expense 10.0 Amounts due within one year 10.0 Cash and cash equivalents 30.0 Maximum Leverage 4.50 Minimum DSCR 1.20

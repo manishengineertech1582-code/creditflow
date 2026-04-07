@@ -1,0 +1,31 @@
+{
+  "tenant_id": "tenant_default",
+  "deal_id": "deal_file_001",
+  "borrower_id": "borrower_file_001",
+  "deal_name": "File Backed Deal",
+  "status": "READY_FOR_UNDERWRITING",
+  "source_documents": [
+    {
+      "document_id": "doc_file_001",
+      "document_type": "credit_agreement",
+      "document_version": "v1",
+      "file_name": "credit_agreement.pdf",
+      "section_refs": [
+        "financial_snapshot"
+      ],
+      "page_refs": [
+        2
+      ],
+      "extensions": {}
+    }
+  ],
+  "registered_document_ids": [
+    "doc_file_001"
+  ],
+  "uploaded_object_ids": [],
+  "submitted_by": null,
+  "external_reference": null,
+  "received_at": "2026-04-06T21:55:33.652065Z",
+  "updated_at": "2026-04-06T21:55:33.652070Z",
+  "extensions": {}
+}
